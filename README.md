@@ -1,8 +1,8 @@
 <p align="center">
   <img src="imagens/Capa-projeto.png" width="100%">
 </p>
-
-# Estudo-de-caso--Modelagem-e-Limpeza-de-Dados-no-Power-BI
+ 
+# Estudo de caso Modelagem e Limpeza de Dados no Power BI
  # Modelagem de Dados no Power BI: Do Caos ao Star Schema
 
 Estudo prático e guia completo de implementação baseado no projeto do canal **Data with Baraa** ([Assistir no YouTube](https://youtu.be/0A2k62YEbfI?si=zk701YNH5W5moI0w)), documentando a transformação de 23 tabelas brutas e desorganizadas em um modelo dimensional saudável (**Star Schema / Galaxy**) utilizando **Power Query** e **DAX**.
