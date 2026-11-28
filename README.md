@@ -33,6 +33,14 @@ O contexto de negócio é **B2B e global** (clientes corporativos distribuídos 
 
 > **Tese central:** Relatórios lentos e números incorretos quase sempre vêm de um modelo ruim por baixo, e não de um dashboard mal feito. Pular a modelagem para construir visuais diretamente gera retrabalho e quebra a confiança dos usuários nos números.
 
+<p align="center">
+  <strong>Relacionamentos criados automaticamente</strong>
+</p>
+
+<p align="center">
+  <img src="imagens/Relacionamentos%20criados%20automaticamente.png" width="850">
+</p>
+
 ---
 
 ## 2. Regras que Guiam o Projeto
@@ -137,6 +145,14 @@ O contexto de negócio é **B2B e global** (clientes corporativos distribuídos 
 | **Dimensões** | `dim_customer`, `dim_product`, `dim_geo`, `dim_order_flags`, `dim_campaign`, `dim_date` |
 | **Fatos** | `fact_sales`, `fact_inventory`, `fact_campaign_spend`, `fact_promotion_coverage`, `fact_order_process`, `fact_sales_targets` |
 | **Suporte / Medidas** | `security`, `_measures` |
+
+<p align="center">
+  <strong>Modelo Dimensional Final — Star Schema</strong>
+</p>
+
+<p align="center">
+  <img src="imagens/Star-Schema%20com%20dados%20tratados.png" width="850">
+</p>
 
 ---
 
