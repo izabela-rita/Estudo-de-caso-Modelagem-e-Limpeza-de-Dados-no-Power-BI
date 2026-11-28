@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="imagens/Capa-projeto.png" width="100%">
+</p>
+
 # Estudo-de-caso--Modelagem-e-Limpeza-de-Dados-no-Power-BI
  # Modelagem de Dados no Power BI: Do Caos ao Star Schema
 
