@@ -20,10 +20,9 @@ Estudo prático e guia completo de implementação baseado no projeto do canal *
   - [Fase 3: Fatos](#fase-3-fatos)
   - [Fase 4: Acabamento, DAX, RLS e Validação](#fase-4-acabamento-dax-rls-e-validação)
 - [5. Conceitos Aplicados](#5-conceitos-aplicados)
-- [6. Complementos e Cuidados Técnicos](#6-complementos-e-cuidados-técnicos)
-- [7. Armadilhas Evitadas no Projeto](#7-armadilhas-evitadas-no-projeto)
-- [8. Checklist Reutilizável de Modelagem](#8-checklist-reutilizável-de-modelagem)
-- [9. Referências](#9-referências)
+- [6. Armadilhas Evitadas no Projeto](#7-armadilhas-evitadas-no-projeto)
+- [7. Checklist Reutilizável de Modelagem](#8-checklist-reutilizável-de-modelagem)
+- [8. Referências](#9-referências)
 
 ---
 
@@ -178,18 +177,7 @@ O contexto de negócio é **B2B e global** (clientes corporativos distribuídos 
 
 ---
 
-## 6. Complementos e Cuidados Técnicos
-
-- **Estabilidade de chaves por índice:** Índices gerados no Power Query são recalculados a cada atualização; em arquiteturas de Data Warehouse ou cenários com atualização incremental, chaves substitutas devem ser persistidas na camada de armazenamento.
-- **Fragilidade de joins por texto:** Junções baseadas em texto dependem de capitalização, espaços e unicidade; sempre que possível, priorize chaves numéricas ou códigos únicos da origem.
-- **Histórico de dimensões (SCD):** O modelo atual aplica sobrescrita do estado atual (*Slowly Changing Dimension Tipo 1*). Caso seja necessário preservar histórico de mudanças (ex.: troca de região de um cliente), deve-se adotar *SCD Tipo 2*.
-- **Semi-aditividade do estoque:** `fact_inventory` funciona como *snapshot* periódico; pode ser somada entre produtos, mas não deve ser somada ao longo de vários meses (utilizar último saldo ou média no período).
-- **Diferença de grão entre fatos:** Metas (`fact_sales_targets`) são mensais enquanto vendas (`fact_sales`) são diárias, exigindo alinhamento visual ou medidas específicas ao comparar os dois indicadores.
-- **Configuração de `dim_date` e RLS:** Marcar `dim_date` oficialmente como tabela de datas no Power BI para habilitar inteligência de tempo; no Power BI Service, lembrar que permissões de edição no *workspace* sobrepõem regras de RLS.
-
----
-
-## 7. Armadilhas Evitadas no Projeto
+## 6. Armadilhas Evitadas no Projeto
 
 - Realizar *merge* sem validar o grão (multiplicação de clientes pelos contatos).
 - Usar *inner join* e perder registros válidos sem correspondência na tabela auxiliar.
@@ -204,7 +192,7 @@ O contexto de negócio é **B2B e global** (clientes corporativos distribuídos 
 
 ---
 
-## 8. Checklist Reutilizável de Modelagem
+## 7. Checklist Reutilizável de Modelagem
 
 - [ ] **1.** Explorar as tabelas brutas e mapear negócio, entidades, fatos, dimensões e descartes.
 - [ ] **2.** Organizar pastas no Power Query (`stage`, `dimensions`, `facts`, `support`) e definir padrões de nomenclatura.
@@ -220,7 +208,7 @@ O contexto de negócio é **B2B e global** (clientes corporativos distribuídos 
 
 ---
 
-## 9. Referências
+## 8. Referências
 
 - **Data with Baraa:** *Power BI Data Modeling Project: Chaos to Star Schema* ([YouTube](https://youtu.be/0A2k62YEbfI?si=zk701YNH5W5moI0w))
 - **Kimball, R.; Ross, M.:** *The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling*
